@@ -26,8 +26,8 @@ function Home() {
         </span>
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight">
-          Ranvijay Singh<br />
-          <span className="text-orange-500">Kushwaha</span>
+          Ranvijay<br />
+          <span className="text-orange-500">Singh</span>
         </h1>
 
         <div className="text-xl sm:text-2xl md:text-3xl font-bold text-orange-500 flex items-center min-h-[2.5rem]">

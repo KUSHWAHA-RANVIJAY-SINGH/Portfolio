@@ -16,7 +16,7 @@ function Footer() {
         <div className="flex flex-col items-center justify-center text-center">
           <div className="mb-5">
             <p className="text-slate-700 dark:text-slate-200 text-base sm:text-lg">
-              &copy; {new Date().getFullYear()} <span className="font-semibold">Ranvijay Singh Kushwaha</span>. All rights reserved.
+              &copy; {new Date().getFullYear()} <span className="font-semibold">Ranvijay Singh</span>. All rights reserved.
             </p>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
               Full-Stack Software Developer · TypeScript, Next.js, MERN &amp; Docker
