@@ -1,67 +1,72 @@
-import React from 'react'
-import { FaGraduationCap, FaBriefcase, FaBullseye } from 'react-icons/fa'
+import { FaGraduationCap, FaBriefcase, FaBullseye, FaKey, FaServer, FaJava } from 'react-icons/fa'
 import {
-  SiReact, SiNextdotjs, SiNodedotjs, SiExpress,
-  SiMongodb, SiMongoose,
+  SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiExpress,
+  SiMongodb, SiMongoose, SiMysql, SiFirebase,
   SiJavascript, SiTailwindcss, SiGit, SiGithub,
-  SiPostman, SiVercel, SiNetlify, SiAmazons3,
-  SiHtml5, SiCss3,
+  SiPostman, SiVercel, SiNetlify, SiAmazons3, SiCloudinary,
+  SiHtml5, SiCss3, SiThreedotjs, SiSocketdotio,
   SiDocker, SiRedis,
 } from 'react-icons/si'
-import { FaKey, FaServer } from 'react-icons/fa'
 
 /* ─── Skill category definitions ─────────────────────────────── */
 const skillCategories = [
   {
     id: 'frontend',
-    label: 'Frontend',
-    accent: 'text-sky-500',
-    dot: 'bg-sky-400',
+    label: 'Frontend & Interactive UI',
+    accent: 'text-sky-600 dark:text-sky-400',
+    dot: 'bg-sky-500',
     skills: [
-      { icon: <SiReact      className="text-sky-400"    />, label: 'React.js'        },
-      { icon: <SiNextdotjs  className="text-gray-800 dark:text-white" />, label: 'Next.js'   },
-      { icon: <SiJavascript className="text-yellow-400" />, label: 'JavaScript (ES6+)' },
-      { icon: <SiHtml5      className="text-orange-500" />, label: 'HTML5'            },
-      { icon: <SiCss3       className="text-blue-500"   />, label: 'CSS3'             },
-      { icon: <SiTailwindcss className="text-cyan-400"  />, label: 'Tailwind CSS'     },
+      { icon: <SiTypescript className="text-blue-600" />, label: 'TypeScript' },
+      { icon: <SiNextdotjs className="text-slate-900 dark:text-white" />, label: 'Next.js' },
+      { icon: <SiReact className="text-sky-500" />, label: 'React.js' },
+      { icon: <SiJavascript className="text-yellow-500" />, label: 'JavaScript (ES6+)' },
+      { icon: <SiTailwindcss className="text-cyan-500" />, label: 'Tailwind CSS' },
+      { icon: <SiThreedotjs className="text-slate-800 dark:text-slate-200" />, label: 'Three.js / R3F' },
+      { icon: <SiHtml5 className="text-orange-500" />, label: 'HTML5' },
+      { icon: <SiCss3 className="text-blue-500" />, label: 'CSS3' },
     ],
   },
   {
     id: 'backend',
-    label: 'Backend',
-    accent: 'text-green-500',
-    dot: 'bg-green-400',
+    label: 'Backend & Languages',
+    accent: 'text-emerald-600 dark:text-emerald-400',
+    dot: 'bg-emerald-500',
     skills: [
-      { icon: <SiNodedotjs className="text-green-500"             />, label: 'Node.js'           },
-      { icon: <SiExpress   className="text-gray-500 dark:text-gray-300" />, label: 'Express.js' },
-      { icon: <FaServer    className="text-indigo-400"            />, label: 'REST API Dev'      },
-      { icon: <FaKey       className="text-yellow-500"            />, label: 'JWT Auth'          },
+      { icon: <SiNodedotjs className="text-green-600" />, label: 'Node.js' },
+      { icon: <SiExpress className="text-slate-700 dark:text-slate-300" />, label: 'Express.js' },
+      { icon: <FaServer className="text-indigo-500" />, label: 'REST APIs' },
+      { icon: <SiSocketdotio className="text-slate-800 dark:text-slate-200" />, label: 'Socket.io' },
+      { icon: <FaKey className="text-amber-500" />, label: 'JWT & NextAuth' },
+      { icon: <FaJava className="text-orange-600" />, label: 'Java (DSA)' },
     ],
   },
   {
     id: 'database',
-    label: 'Database',
-    accent: 'text-emerald-500',
-    dot: 'bg-emerald-400',
+    label: 'Databases & Caching',
+    accent: 'text-teal-600 dark:text-teal-400',
+    dot: 'bg-teal-500',
     skills: [
-      { icon: <SiMongodb  className="text-green-600"   />, label: 'MongoDB'  },
-      { icon: <SiMongoose className="text-red-500"     />, label: 'Mongoose' },
-      { icon: <SiRedis    className="text-red-600"     />, label: 'Redis'    },
+      { icon: <SiMongodb className="text-green-600" />, label: 'MongoDB' },
+      { icon: <SiMongoose className="text-red-500" />, label: 'Mongoose' },
+      { icon: <SiMysql className="text-blue-600" />, label: 'MySQL' },
+      { icon: <SiRedis className="text-red-600" />, label: 'Redis' },
+      { icon: <SiFirebase className="text-amber-500" />, label: 'Firebase' },
     ],
   },
   {
     id: 'tools',
-    label: 'Tools & Deployment',
-    accent: 'text-orange-500',
-    dot: 'bg-orange-400',
+    label: 'DevOps, Cloud & Tools',
+    accent: 'text-orange-600 dark:text-orange-400',
+    dot: 'bg-orange-500',
     skills: [
-      { icon: <SiGit       className="text-orange-600"            />, label: 'Git'     },
-      { icon: <SiGithub    className="text-gray-800 dark:text-white" />, label: 'GitHub' },
-      { icon: <SiPostman   className="text-orange-500"            />, label: 'Postman' },
-      { icon: <SiVercel    className="text-gray-800 dark:text-white" />, label: 'Vercel' },
-      { icon: <SiNetlify   className="text-teal-500"              />, label: 'Netlify' },
-      { icon: <SiAmazons3   className="text-yellow-500"            />, label: 'AWS S3'  },
-      { icon: <SiDocker    className="text-sky-500"               />, label: 'Docker'  },
+      { icon: <SiDocker className="text-sky-500" />, label: 'Docker' },
+      { icon: <SiGit className="text-orange-600" />, label: 'Git' },
+      { icon: <SiGithub className="text-slate-900 dark:text-white" />, label: 'GitHub' },
+      { icon: <SiVercel className="text-slate-900 dark:text-white" />, label: 'Vercel' },
+      { icon: <SiCloudinary className="text-blue-500" />, label: 'Cloudinary' },
+      { icon: <SiAmazons3 className="text-amber-500" />, label: 'AWS S3' },
+      { icon: <SiPostman className="text-orange-500" />, label: 'Postman' },
+      { icon: <SiNetlify className="text-teal-500" />, label: 'Netlify' },
     ],
   },
 ]
@@ -69,18 +74,18 @@ const skillCategories = [
 /* ─── Single skill chip ───────────────────────────────────────── */
 const SkillChip = ({ icon, label }) => (
   <div className="
-    flex items-center gap-2
-    bg-gray-50 dark:bg-slate-700/80
-    border border-gray-200 dark:border-slate-600
-    rounded-lg px-3 py-2
-    hover:scale-105 hover:shadow-[0_0_10px_rgba(255,165,0,0.5)]
+    flex items-center gap-2.5
+    bg-slate-50 dark:bg-slate-700/70
+    border border-slate-200 dark:border-slate-600
+    rounded-lg px-3 py-2.5
+    hover:-translate-y-0.5 hover:shadow-md
     hover:border-orange-400 dark:hover:border-orange-500
-    hover:bg-orange-50 dark:hover:bg-slate-700
-    transition-all duration-300
+    hover:bg-orange-50/70 dark:hover:bg-slate-700
+    transition-all duration-200
     cursor-default select-none
   ">
     <span className="text-lg leading-none flex-shrink-0">{icon}</span>
-    <span className="text-xs sm:text-sm font-medium text-gray-700 dark:text-slate-200 whitespace-nowrap truncate">
+    <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap truncate">
       {label}
     </span>
   </div>
@@ -89,13 +94,11 @@ const SkillChip = ({ icon, label }) => (
 /* ─── Category block ──────────────────────────────────────────── */
 const CategoryBlock = ({ label, accent, dot, skills }) => (
   <div>
-    {/* Category label */}
     <div className="flex items-center gap-2 mb-3">
       <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${dot}`} />
-      <h3 className={`text-sm font-bold uppercase tracking-widest ${accent}`}>{label}</h3>
+      <h3 className={`text-xs sm:text-sm font-bold uppercase tracking-widest ${accent}`}>{label}</h3>
     </div>
-    {/* Chip grid */}
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
       {skills.map(({ icon, label: skillLabel }) => (
         <SkillChip key={skillLabel} icon={icon} label={skillLabel} />
       ))}
@@ -106,94 +109,90 @@ const CategoryBlock = ({ label, accent, dot, skills }) => (
 /* ─── About component ─────────────────────────────────────────── */
 function About() {
   return (
-    <div id='About' name='About' className='max-w-screen-2xl container mx-auto px-4 md:px-20 my-28'>
+    <section id='About' name='About' className='max-w-screen-2xl container mx-auto px-4 md:px-12 lg:px-20 py-20'>
 
       {/* ── Section Header ─────────────────────────────────────── */}
-      <div className='text-center mb-16'>
-        <h1 className='text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6'>
+      <div className='text-center mb-14'>
+        <h2 className='text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4'>
           About Me
-        </h1>
-        <div className='w-24 h-1 bg-orange-500 mx-auto mb-8'></div>
-        <p className='text-xl md:text-2xl text-gray-800 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed'>
-          I am a Full Stack MERN Developer with hands-on experience building real-world applications
-          like marketplace platforms, admin dashboards, and booking systems. I focus on writing clean,
-          scalable code and solving real business problems through technology. I am actively looking
-          for opportunities where I can contribute and grow as a developer.
+        </h2>
+        <div className='w-20 h-1 bg-orange-500 mx-auto rounded-full mb-6'></div>
+        <p className='text-base md:text-lg text-slate-700 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed'>
+          I am a Full-Stack Software Developer focused on designing and shipping reliable,
+          production-ready web applications. My core work spans TypeScript, Next.js, React,
+          and Node.js, alongside Docker containerization, hybrid databases, and problem-solving in Java.
         </p>
       </div>
 
-      {/* ── Info Cards (2-col grid) ─────────────────────────────── */}
-      <div className='grid md:grid-cols-2 gap-8 lg:gap-12 mb-10'>
+      {/* ── Info Cards (balanced 3-col grid on desktop) ────────── */}
+      <div className='grid md:grid-cols-3 gap-6 lg:gap-8 mb-10'>
 
         {/* Education */}
-        <div className='bg-white dark:bg-slate-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-slate-700'>
-          <div className='flex items-center mb-6'>
-            <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-4'>
-              <FaGraduationCap className='text-orange-500 dark:text-orange-400 text-2xl' />
+        <div className='bg-white dark:bg-slate-800 rounded-xl p-7 shadow-md hover:shadow-lg transition-all duration-300 border border-slate-200 dark:border-slate-700 flex flex-col'>
+          <div className='flex items-center mb-4'>
+            <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-3.5'>
+              <FaGraduationCap className='text-orange-500 dark:text-orange-400 text-xl' />
             </div>
-            <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+            <h3 className='text-xl font-bold text-slate-900 dark:text-white'>
               Education &amp; Training
-            </h2>
+            </h3>
           </div>
-          <p className='text-lg text-gray-700 dark:text-slate-300 leading-relaxed'>
-            Pursuing B.Tech in Computer Science from Marwadi University, Gujarat.
-            Completed intensive MERN Stack Development training with hands-on project experience.
+          <p className='text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed'>
+            Pursuing B.Tech in Computer Science at Marwadi University, Gujarat.
+            Strengthened foundations with intensive full-stack engineering training and consistent DSA practice in Java.
           </p>
         </div>
 
-        {/* Professional Experience */}
-        <div className='bg-white dark:bg-slate-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-slate-700'>
-          <div className='flex items-center mb-6'>
-            <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-4'>
-              <FaBriefcase className='text-orange-500 dark:text-orange-400 text-2xl' />
+        {/* Engineering Experience */}
+        <div className='bg-white dark:bg-slate-800 rounded-xl p-7 shadow-md hover:shadow-lg transition-all duration-300 border border-slate-200 dark:border-slate-700 flex flex-col'>
+          <div className='flex items-center mb-4'>
+            <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-3.5'>
+              <FaBriefcase className='text-orange-500 dark:text-orange-400 text-xl' />
             </div>
-            <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
-              Professional Experience
-            </h2>
+            <h3 className='text-xl font-bold text-slate-900 dark:text-white'>
+              Engineering Experience
+            </h3>
           </div>
-          <p className='text-lg text-gray-700 dark:text-slate-300 leading-relaxed'>
-            Built and delivered multiple real-world projects including a wedding marketplace, vehicle
-            rental system, and inventory management platform. Experienced in handling the full project
-            lifecycle from frontend to backend and deployment.
+          <p className='text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed'>
+            Built and deployed 10+ full-stack products including a 3D exhibition stall configurator,
+            wedding services marketplace, AI code reviewer, and hybrid SQL/NoSQL e-commerce systems.
           </p>
         </div>
 
         {/* Mission Statement */}
-        <div className='bg-white dark:bg-slate-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-slate-700'>
-          <div className='flex items-center mb-6'>
-            <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-4'>
-              <FaBullseye className='text-orange-500 dark:text-orange-400 text-2xl' />
+        <div className='bg-white dark:bg-slate-800 rounded-xl p-7 shadow-md hover:shadow-lg transition-all duration-300 border border-slate-200 dark:border-slate-700 flex flex-col'>
+          <div className='flex items-center mb-4'>
+            <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-3.5'>
+              <FaBullseye className='text-orange-500 dark:text-orange-400 text-xl' />
             </div>
-            <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
-              Mission Statement
-            </h2>
+            <h3 className='text-xl font-bold text-slate-900 dark:text-white'>
+              Engineering Focus
+            </h3>
           </div>
-          <p className='text-lg text-gray-700 dark:text-slate-300 leading-relaxed'>
-            My mission is to build scalable, real-world software that solves business problems —
-            and to continuously grow as a full-stack engineer while creating measurable impact.
+          <p className='text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed'>
+            Writing clean, maintainable architectures across full-stack TypeScript, REST &amp; real-time APIs,
+            and Dockerized deployments that solve real business workflows.
           </p>
         </div>
 
       </div>
 
       {/* ── Skills & Expertise — full-width categorized card ────── */}
-      <div className='bg-white dark:bg-slate-800 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-slate-700'>
-        {/* Card header */}
+      <div className='bg-white dark:bg-slate-800 rounded-xl p-7 md:p-8 shadow-md hover:shadow-lg transition-all duration-300 border border-slate-200 dark:border-slate-700'>
         <div className='flex items-center mb-8'>
           <div className='bg-orange-100 dark:bg-orange-900/30 p-3 rounded-lg mr-4'>
-            <span className='text-orange-500 dark:text-orange-400 text-xl font-bold font-mono'>{`</>`}</span>
+            <span className='text-orange-500 dark:text-orange-400 text-lg font-bold font-mono'>{`</>`}</span>
           </div>
           <div>
-            <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
-              Skills &amp; Expertise
-            </h2>
-            <p className='text-sm text-gray-500 dark:text-slate-400 mt-0.5'>
-              Technologies I work with
+            <h3 className='text-2xl font-bold text-slate-900 dark:text-white'>
+              Skills &amp; Tech Stack
+            </h3>
+            <p className='text-sm text-slate-500 dark:text-slate-400 mt-0.5'>
+              Technologies and tools I build and ship with
             </p>
           </div>
         </div>
 
-        {/* Categorized sections — vertical stack */}
         <div className='space-y-8'>
           {skillCategories.map(({ id, label, accent, dot, skills }) => (
             <CategoryBlock
@@ -207,7 +206,7 @@ function About() {
         </div>
       </div>
 
-    </div>
+    </section>
   )
 }
 
