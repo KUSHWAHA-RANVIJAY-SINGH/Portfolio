@@ -1,6 +1,6 @@
 /* ── Navbar: Full-width fixed bar ───────────────────────────────── */
 .navbar-fullwidth {
-  width: 100vw;
+  width: 100%;
   left: 0;
   right: 0;
   position: fixed;
@@ -9,8 +9,8 @@
   padding: 0 32px;
   box-sizing: border-box;
   z-index: 100;
-  background: rgba(23, 23, 23, 0.96);
-  border-bottom: 1px solid rgba(255, 122, 24, 0.1);
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,7 +20,8 @@
 }
 
 .navbar-fullwidth.scrolled {
-  box-shadow: 0 2px 24px rgba(255, 122, 24, 0.12);
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.25);
 }
 
 .navbar-content {
@@ -47,12 +48,13 @@
 /* ── Nav link with animated underline ──────────────────────────── */
 .navbar-link {
   position: relative;
-  color: #d1d5db;
-  font-size: 1rem;
+  color: #cbd5e1;
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
   padding: 4px 2px 6px;
   letter-spacing: 0.01em;
+  cursor: pointer;
   transition: color 0.25s ease;
 }
 
@@ -64,14 +66,14 @@
   bottom: 0;
   width: 0%;
   height: 2px;
-  background: linear-gradient(90deg, #ff7a18, #ff5500);
+  background: linear-gradient(90deg, #f97316, #ea580c);
   border-radius: 2px;
   transform: translateX(-50%);
   transition: width 0.3s ease;
 }
 
 .navbar-link:hover {
-  color: #ff7a18;
+  color: #fb923c;
 }
 
 .navbar-link:hover::after {
@@ -80,7 +82,7 @@
 
 /* Active state — applied by react-scroll activeClass */
 .navbar-link.active-nav {
-  color: #ff7a18 !important;
+  color: #f97316 !important;
   font-weight: 600;
 }
 
@@ -101,7 +103,7 @@
 }
 
 .navbar-toggle:hover {
-  background: rgba(255, 122, 24, 0.15);
+  background: rgba(249, 115, 22, 0.15);
 }
 
 /* ── Mobile drawer ──────────────────────────────────────────────── */
@@ -109,12 +111,11 @@
   position: absolute;
   top: 64px;
   left: 0;
-  width: 100vw;
-  background: rgba(18, 18, 18, 0.98);
+  width: 100%;
+  background: #0f172a;
   z-index: 99;
-  border-top: 1px solid rgba(255, 122, 24, 0.15);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(249, 115, 22, 0.18);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.4);
   animation: slideDown 0.25s ease forwards;
 }
 

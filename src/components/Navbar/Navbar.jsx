@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import pic from "../../assets/ranvijay.jpg";
 import ThemeToggle from "../ThemeToggle";
 import './Navbar.css';
@@ -34,80 +34,85 @@ function Navbar() {
   const linkProps = {
     smooth: true,
     duration: 500,
-    offset: -70,
+    offset: -80,
     spy: true,
     activeClass: "active-nav",
   };
 
   return (
-    <>
-      <div className={`navbar-fullwidth${scrolled ? " scrolled" : ""}`}>
-        <div className="navbar-content">
+    <header className={`navbar-fullwidth${scrolled ? " scrolled" : ""}`}>
+      <div className="navbar-content">
 
-          {/* ── Logo ───────────────────────────────────── */}
-          <div className="navbar-logo">
-            <img
-              src={pic}
-              style={{ height: 44, width: 44, borderRadius: "50%", border: "2px solid #ff7a18" }}
-              alt="Ranvijay Singh"
-            />
-            <div>
-              <h1 style={{ fontWeight: 700, fontSize: "1.35rem", color: "#fff", margin: 0, lineHeight: 1.2 }}>
-                Ranvijay <span style={{ color: "#ff7a18" }}>Singh</span>
-              </h1>
-              <p style={{ fontSize: "0.78rem", color: "#9ca3af", margin: 0, letterSpacing: "0.03em" }}>
-                Full Stack MERN Developer
-              </p>
-            </div>
+        {/* ── Logo ───────────────────────────────────── */}
+        <Link
+          to="Home"
+          smooth={true}
+          duration={500}
+          className="navbar-logo cursor-pointer"
+        >
+          <img
+            src={pic}
+            className="object-cover"
+            style={{ height: 44, width: 44, borderRadius: "50%", border: "2px solid #f97316" }}
+            alt="Ranvijay Singh"
+          />
+          <div>
+            <p style={{ fontWeight: 700, fontSize: "1.25rem", color: "#fff", margin: 0, lineHeight: 1.2 }}>
+              Ranvijay <span style={{ color: "#f97316" }}>Singh</span>
+            </p>
+            <p style={{ fontSize: "0.75rem", color: "#94a3b8", margin: 0, letterSpacing: "0.03em" }}>
+              Full Stack Software Developer
+            </p>
           </div>
+        </Link>
 
-          {/* ── Desktop Links ──────────────────────────── */}
-          <nav className="navbar-links">
-            {navItems.map(({ id, text, to }) => (
-              <Link key={id} to={to} className="navbar-link" {...linkProps}>
-                {text}
-              </Link>
-            ))}
-            <div className="hidden md:block ml-2">
-              <ThemeToggle />
-            </div>
-          </nav>
-
-          {/* ── Mobile Toggle ──────────────────────────── */}
-          <button
-            className="navbar-toggle"
-            onClick={() => setMenu(prev => !prev)}
-            aria-label={menu ? "Close menu" : "Open menu"}
-          >
-            {menu ? <IoCloseSharp size={26} /> : <AiOutlineMenu size={26} />}
-          </button>
-        </div>
-
-        {/* ── Mobile Drawer ──────────────────────────── */}
-        {menu && (
-          <div className="mobile-menu">
-            <div style={{ display: "flex", justifyContent: "center", padding: "14px 0 10px" }}>
-              <ThemeToggle />
-            </div>
-            <ul style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", paddingBottom: "20px", margin: 0, listStyle: "none", padding: "0 0 20px" }}>
-              {navItems.map(({ id, text, to }) => (
-                <li key={id} style={{ width: "100%", textAlign: "center" }}>
-                  <Link
-                    to={to}
-                    onClick={() => setMenu(false)}
-                    className="navbar-link"
-                    style={{ display: "block", padding: "12px 24px", fontSize: "1.1rem" }}
-                    {...linkProps}
-                  >
-                    {text}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        {/* ── Desktop Links ──────────────────────────── */}
+        <nav className="navbar-links" aria-label="Primary Navigation">
+          {navItems.map(({ id, text, to }) => (
+            <Link key={id} to={to} className="navbar-link" {...linkProps}>
+              {text}
+            </Link>
+          ))}
+          <div className="hidden md:block ml-2">
+            <ThemeToggle />
           </div>
-        )}
+        </nav>
+
+        {/* ── Mobile Toggle ──────────────────────────── */}
+        <button
+          className="navbar-toggle"
+          onClick={() => setMenu(prev => !prev)}
+          aria-label={menu ? "Close menu" : "Open menu"}
+          aria-expanded={menu}
+        >
+          {menu ? <IoCloseSharp size={26} /> : <AiOutlineMenu size={26} />}
+        </button>
       </div>
-    </>
+
+      {/* ── Mobile Drawer ──────────────────────────── */}
+      {menu && (
+        <div className="mobile-menu">
+          <div style={{ display: "flex", justifyContent: "center", padding: "14px 0 10px" }}>
+            <ThemeToggle />
+          </div>
+          <ul style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", margin: 0, listStyle: "none", padding: "0 0 20px" }}>
+            {navItems.map(({ id, text, to }) => (
+              <li key={id} style={{ width: "100%", textAlign: "center" }}>
+                <Link
+                  to={to}
+                  onClick={() => setMenu(false)}
+                  className="navbar-link"
+                  style={{ display: "block", padding: "12px 24px", fontSize: "1.05rem" }}
+                  {...linkProps}
+                >
+                  {text}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }
 

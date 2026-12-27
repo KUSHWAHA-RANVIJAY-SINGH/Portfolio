@@ -1,61 +1,65 @@
-import React from "react";
 import { Link } from "react-scroll";
-import toast from "react-hot-toast";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+
+const footerLinks = [
+  { label: "Home", to: "Home" },
+  { label: "About", to: "About" },
+  { label: "Projects", to: "Project" },
+  { label: "Certifications", to: "Certifications" },
+  { label: "Contact", to: "Contact" },
+];
 
 function Footer() {
-  const handlePlaceholderClick = (e, name) => {
-    e.preventDefault();
-    toast.success(`${name} page coming soon!`, {
-      icon: '🚀',
-    });
-  };
-
   return (
-    <footer className="py-12 bg-gray-100 dark:bg-[#232323] transition-colors duration-300">
-      <div className="container mx-auto px-4 md:px-20">
+    <footer className="py-12 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+      <div className="max-w-screen-2xl container mx-auto px-4 md:px-12 lg:px-20">
         <div className="flex flex-col items-center justify-center text-center">
-          {/* Copyright Information */}
-          <div className="mb-4 md:mb-6">
-            <p className="text-gray-600 dark:text-slate-300 text-lg">
-              &copy; {new Date().getFullYear()} <span className="font-semibold">Ranvijay Singh</span>. All rights reserved.
+          <div className="mb-5">
+            <p className="text-slate-700 dark:text-slate-200 text-base sm:text-lg">
+              &copy; {new Date().getFullYear()} <span className="font-semibold">Ranvijay Singh Kushwaha</span>. All rights reserved.
             </p>
-            <p className="text-sm text-gray-500 dark:text-slate-400 mt-2">
-              Designed and developed with <span className="text-red-500 animate-pulse inline-block">❤️</span> by Ranvijay Singh
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+              Full-Stack Software Developer · TypeScript, Next.js, MERN &amp; Docker
             </p>
           </div>
 
-          {/* Job Availability Badge */}
-          <div className="mb-6">
-            <span className="inline-block bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-300 font-semibold text-sm px-4 py-2 rounded-full border border-orange-300 dark:border-orange-700">
-              🚀 Built real-world projects | Open to opportunities
+          <div className="mb-7">
+            <span className="inline-block bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-orange-200 dark:border-orange-700/60">
+              Open to Full-Stack Opportunities &amp; Collaborations
             </span>
           </div>
 
-          {/* Quick Links */}
-          <div className="w-full max-w-lg pt-8 border-t border-gray-300 dark:border-slate-600 flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-sm font-medium">
+          <div className="w-full max-w-2xl pt-7 border-t border-slate-200 dark:border-slate-800 flex flex-wrap justify-center items-center gap-x-7 gap-y-3 text-sm font-medium">
+            {footerLinks.map(({ label, to }) => (
+              <Link
+                key={to}
+                to={to}
+                smooth={true}
+                duration={500}
+                offset={-80}
+                className="text-slate-500 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-200 cursor-pointer"
+              >
+                {label}
+              </Link>
+            ))}
             <a
-              href="/terms"
-              onClick={(e) => handlePlaceholderClick(e, "Terms of Service")}
-              className="text-gray-500 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-300 cursor-pointer"
+              href="https://github.com/KUSHWAHA-RANVIJAY-SINGH"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5"
             >
-              Terms of Service
+              <FaGithub /> GitHub
             </a>
             <a
-              href="/privacy"
-              onClick={(e) => handlePlaceholderClick(e, "Privacy Policy")}
-              className="text-gray-500 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-300 cursor-pointer"
+              href="https://www.linkedin.com/in/ranvijay-singh-abc3037/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 inline-flex items-center gap-1.5"
             >
-              Privacy Policy
+              <FaLinkedin /> LinkedIn
             </a>
-            <Link
-              to="Contact"
-              smooth={true}
-              duration={500}
-              offset={-70}
-              className="text-gray-500 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-300 cursor-pointer"
-            >
-              Contact Us
-            </Link>
           </div>
         </div>
       </div>
